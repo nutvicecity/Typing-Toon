@@ -1,0 +1,45 @@
+{
+  "name": "typing-toon",
+  "productName": "Typing Toon",
+  "version": "1.0.0",
+  "description": "ตัวการ์ตูน 3D น่ารัก นั่งพิมพ์คีย์บอร์ดตามที่คุณพิมพ์ อยู่มุมจอ Windows",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.typingtoon.app",
+    "productName": "Typing Toon",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/three/build/three.module.js",
+      "node_modules/three/build/three.core.js",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
